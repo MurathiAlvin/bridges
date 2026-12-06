@@ -1,4 +1,3 @@
-# Runtime telemetry artifacts and logs
 telemetry.json
 telemetry.json.tmp*
 telemetry_history.jsonl
@@ -6,11 +5,11 @@ telemetry_history.jsonl.*
 telemetry_spool.jsonl
 telemetry_spool.tmp
 
-# Local secrets / environment overrides
+
 .env
 *.env
 
-# Compiled binary & Python caches
+
 collector
 __pycache__/
 *.py[cod]
