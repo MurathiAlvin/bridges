@@ -9,17 +9,20 @@ from dataclasses import dataclass, field
 
 @dataclass
 class NotifierConfig:
-    
+    # Base server URL (do NOT include the topic here)
     ntfy_url: str = "https://ntfy.sh"
-    ntfy_topic: str = ""
+    # Pick a unique, hard-to-guess topic name so strangers can't view your alerts
+    ntfy_topic: str = "murathi-parrot-bridge-9482"
+    # Leave empty unless you locked your topic with an ntfy account/server token
     ntfy_token: str = ""
     ntfy_priority: str = "high"
     ntfy_tags: str = "warning,computer"
 
-
+    # Optional generic JSON webhook (leave empty if unused)
     webhook_url: str = ""
     webhook_bearer_token: str = ""
 
+    # Minimum seconds before repeating the same type of alert
     cooldown_sec: float = 300.0
     timeout_sec: float = 5.0
 
@@ -129,12 +132,14 @@ class AlertNotifier:
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             errors.append(f"webhook: {exc}")
 
+        # Only start the cooldown timer if sending actually succeeded
         if not errors:
             self._mark_sent(eligible, now)
 
         return errors
 
 
+# Quick standalone test: run `python3 notifier.py` to verify ntfy delivery
 if __name__ == "__main__":
     notifier = AlertNotifier(NotifierConfig())
     test_errors = notifier.notify(
