@@ -9,9 +9,9 @@ from dataclasses import dataclass, field
 
 @dataclass
 class NotifierConfig:
-    # Base server URL (do NOT include the topic here)
+    
     ntfy_url: str = "https://ntfy.sh"
-    ntfy_topic: str = "murathi-parrot"
+    ntfy_topic: str = ""
     ntfy_token: str = ""
     ntfy_priority: str = "high"
     ntfy_tags: str = "warning,computer"
